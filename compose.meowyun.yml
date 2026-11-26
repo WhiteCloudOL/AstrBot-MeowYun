@@ -1,0 +1,9 @@
+services:
+  astrbot:
+    image: meowyun/astrbot:latest
+    pull_policy: build
+    build:
+      context: ./docker/meowyun
+      args:
+        - ASTRBOT_BASE_IMAGE
+    init: true
