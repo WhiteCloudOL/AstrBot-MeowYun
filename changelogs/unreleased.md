@@ -24,6 +24,11 @@
 - WebUI 排队的提示条现在会按时自动关闭：前一条提示显示期间到达的提示不再一直停留到手动关闭。
 - WebUI: a toast that is queued while another is shown now closes after its timeout instead of staying until closed by hand.
 
+### ChatUI right panels / ChatUI 右侧面板
+
+- ChatUI 右侧面板之间切换时只显示一个面板，不再出现离开和进入的两个面板并排；单独关闭面板仍有滑出动画。顶栏的面板按钮在面板打开时保持高亮。没有插件提供可选视图时，工作台不显示「＋」（视图列表加载失败时仍显示，以便重试）。
+- ChatUI shows one right panel at a time while switching between them, instead of the leaving and entering panels side by side; closing a panel on its own still slides it out. A top bar panel button stays highlighted while its panel is open. The workbench hides **+** while no plugin offers a view (it stays if the view list fails to load, so you can retry).
+
 ### ChatUI history / ChatUI 历史记录
 
 - 一轮回复只保存为一条历史记录：流式分段、工具调用和按钮卡片都更新同一条记录，刷新后不再拆成多个气泡（SSE 与 WebSocket 相同）。已拆开的旧记录不会合并。
@@ -73,6 +78,8 @@
 
 ### ChatUI appearance / ChatUI 外观
 
+- 桌面端可以拖动 ChatUI 侧边栏的右边缘调整宽度（200–480 px，默认 245 px），双击恢复默认；宽度保存在当前浏览器的 ChatUI 偏好中。
+- On desktop, drag the right edge of the ChatUI sidebar to resize it (200–480 px, 245 px by default) and double-click to restore the default; the width is saved in this browser's ChatUI preferences.
 - ChatUI 的模型按钮只显示模型名，不再显示提供商 ID；悬停显示完整的提供商 ID，菜单中仍按提供商列出。
 - The ChatUI model button shows only the model name instead of the provider ID; hover to see the full provider ID, and the menu still lists entries by provider.
 
@@ -80,3 +87,14 @@
 
 - 已安装插件列表：检测到有新版本的插件自动排在列表最前面，其余插件保持原有顺序；用户置顶的插件仍按置顶顺序排在更新分组之后。
 - Installed plugins: entries with an available update are listed first, followed by user-pinned plugins in their pinned order and the remaining plugins in their original order.
+
+### First-run onboarding / 首次使用引导
+
+- 使用 DeepSeek 官方对话 API 时，首次引导可以复用 API Key，分别配置网页搜索和语音转文字。
+- First-run onboarding can reuse an official DeepSeek chat API key to configure web search and speech to text independently.
+
+- 消息平台步骤之后，可通过开关为默认配置文件启用 Agent 本机环境。
+- After the messaging platform step, use the new switch to enable Agent access to the local environment in the default configuration profile.
+
+- 新增首次使用引导（`/chat/onboarding`）：在原生 ChatUI 中确认使用须知，按「添加 AI 提供商 → 选择模型 → 测试模型」完成模型配置，再试聊并接入消息平台。仅在全新安装完成账户初始化后自动进入，已有配置、升级、重置密码和普通登录不会触发；仍可从「系统设置 → 维护 → 重新进入首次引导」手动打开。
+- Add conversational first-run onboarding inside ChatUI (`/chat/onboarding`) with inline steps for the usage notice, adding an AI provider, choosing and testing a model, trying it in chat, and connecting a messaging platform. Triggered automatically only after account setup on a fresh installation; upgrades, existing configs, password resets, and ordinary logins skip it, while manual reentry remains available in Settings → Maintenance.
